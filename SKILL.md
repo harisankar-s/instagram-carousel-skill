@@ -1,0 +1,43 @@
+---
+name: brainbyte-carousel
+description: Make an animated Instagram carousel in the BrainByte by Hari house style (@brainbytebyhari) - warm off-white background, a big centered black headline with a grey second line, real website screenshots inside a browser window with a moving camera, a black terminal that types the install command, floating stat badges, an orbiting cover and a "Comment KEYWORD" final slide. Renders each slide to a 1080x1440 MP4 + PNG. Also writes the caption, the DM automation message, a Substack post and a Substack Note. Use whenever Hari asks for a carousel, an Instagram post with slides, a "list of tools/skills/repos/videos" post, or says "make it like my last carousel".
+---
+
+# BrainByte carousel
+
+Every carousel follows one fixed design. Do not invent a new look: change the **content**, keep the **design**.
+The design spec is in `references/design-system.md`. The copy rules (hooks, caption, DM, Substack) are in `references/copy-playbook.md`. Read both before writing slides.
+
+## Slide structure (always)
+
+1. **Cover**: black line + grey line headline, one-line promise, the item chips orbiting an orange center tile, optional terminal, "Swipe for #1".
+2. **One slide per item** (5 to 10 items works best): eyebrow `ITEM 01 / 09 · BY CREATOR`, black name line, grey benefit line ending in a period, one sub sentence, a browser window with real media, an optional stat badge, an optional typing terminal command, a `USE IT FOR` line, and "Swipe for the next …".
+3. **CTA**: "Your Turn", "Want All N / [Things]?", a numbered 2-column list of every item, a black "Comment “KEYWORD”" pill, a "send this to…" line, Save / Share / Follow pills, and the handle.
+
+Brand (do not change unless Hari asks): name **Harisankar Sivankutty**, blue verified tick, handle **@brainbytebyhari**, photo in `template/assets/avatar.png`.
+
+## Workflow
+
+Scripts are in `scripts/` (run `npm install` there once; needs Node 18+, Google Chrome and ffmpeg). `<skill>` is this skill's folder.
+
+1. **Get the content.** Hari usually sends a topic, a list or screenshots of someone else's post. Pull out the items, their creators, links, commands and stats. Check facts and numbers on the real sites, and say which numbers you could not check. Rewrite the copy in simple English, in Hari's voice, not copied word for word.
+2. **Start a folder:** `node <skill>/scripts/new.mjs <folder>` (or `--example claude-design-skills` to start from the reference carousel).
+3. **Write `content.js`** (see `examples/claude-design-skills/content.js`, which documents every field). Choose media for each item:
+   - a real website, docs page or GitHub page → `shot` (best: it looks real and proves the claim)
+   - something with no good page, or an idea → a small built `demo` (a UI made in HTML, animated)
+   - an image the project ships (README image, product shot) → `shot` with `w` = the image's width
+4. **Capture media:** list pages in `shots.json`, then `node <skill>/scripts/capture.mjs <folder>`. Use `find` to get page coordinates for the camera zoom and for the orange `ring` highlight around the key number or command.
+5. **Check before rendering:** `node <skill>/scripts/render.mjs <folder> snap`, then LOOK at `snaps/sheet-*.png` and any mid-animation frames (for example `snap 2 0.6,2.2,3.6`). Fix clipped headlines, a camera showing empty space, badges covering key content, a badge number that does not match the screenshot, and chips overlapping. Repeat until clean.
+6. **Render:** `node <skill>/scripts/render.mjs <folder> video` (about 30 s per slide; run it in the background). Output: `export/slide-XX.mp4` and `.png`.
+7. **Write the copy** from `references/copy-playbook.md`: Instagram caption, a short DM automation message (Hari prefers SHORT DMs: top 2 items + one link), the public comment replies, and on request the Substack post (`references/substack.md`) and a Note.
+8. **Tell Hari how to post:** select all MP4s together in one Post on the phone app (not Reel), in order, keep the 3:4 crop, add music in the app (the web can't add music).
+
+## Hard rules
+
+- 1080x1440 (3:4). Every slide is the same length (default 8 s) and every animation is driven by the GSAP timeline (no `Date.now`/`Math.random`), so frame export is exact.
+- Headline line 1 is black and line 2 is grey, Title Case, line 2 ends with a period (or `?` on the CTA). Keep both lines short enough to fit at 100px or more (the template shrinks longer lines automatically; if it shrinks below about 80px, shorten the text).
+- One idea per slide. No paragraphs. The sub line is one sentence.
+- Real screenshots over mockups. Keep the camera moving slowly (push in or scroll) for the whole slide.
+- A stat badge number must match what the screenshot shows.
+- Never copy another creator's name, face or exact wording. The layout and style are Hari's house style.
+- Use simple English everywhere (slides, caption, DM, Substack).

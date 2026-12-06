@@ -1,0 +1,9 @@
+{
+  "name": "brainbyte-carousel-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Capture and render scripts for the brainbyte-carousel skill",
+  "dependencies": {
+    "puppeteer-core": "^23.11.1"
+  }
+}

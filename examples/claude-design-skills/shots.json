@@ -1,0 +1,17 @@
+{
+  "shots": [
+    { "name": "taste", "url": "https://tasteskill.dev" },
+    { "name": "uupm", "url": "https://uupm.cc" },
+    { "name": "transitions", "url": "https://transitions.dev" },
+    { "name": "sk_frontend", "url": "https://skills.sh/anthropics/skills/frontend-design", "find": ["Installs", "npx skills add"] },
+    { "name": "sk_canvas", "url": "https://skills.sh/anthropics/skills/canvas-design" },
+    { "name": "sk_artifacts", "url": "https://skills.sh/anthropics/skills/web-artifacts-builder", "find": ["npx skills add"] }
+  ],
+  "downloads": [
+    { "name": "appstore_example.png", "url": "https://github.com/ParthJadhav/app-store-screenshots/raw/main/example.png" },
+    { "name": "ic_taste.webp", "url": "https://www.tasteskill.dev/apple-touch-icon.webp" },
+    { "name": "ic_uupm.svg", "url": "https://uupm.cc/icon.svg" },
+    { "name": "ic_transitions.png", "url": "https://transitions.dev/assets/favicon-light-mode.png?v=4" }
+  ],
+  "avatars": ["szilu", "ParthJadhav"]
+}
