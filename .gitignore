@@ -3,3 +3,5 @@ export/
 snaps/
 .frames/
 .DS_Store
+my-brand/
+export-plain/

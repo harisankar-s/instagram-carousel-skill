@@ -1,6 +1,6 @@
 # Copy playbook
 
-Hari's voice: **simple English**, short sentences, everyday words, no hype words ("revolutionary", "game-changer"). Talk to one person ("you").
+The user's voice: **simple English**, short sentences, everyday words, no hype words ("revolutionary", "game-changer"). Talk to one person ("you").
 
 ## Slide copy
 
@@ -28,12 +28,12 @@ New to this? Start with [best 2].
 Save this for your next project 🔖
 Send it to a friend who [audience].
 
-Follow @brainbytebyhari for more simple AI tools.
+{follow}   (the `follow` line from my-brand/brand.json, e.g. "Follow @yourhandle for more simple AI tools.")
 
 #tag ×10–12 (mix big + niche: #claude #claudeai #aitools #uidesign …)
 ```
 
-## DM automation (keep it SHORT; Hari doesn't like long DMs)
+## DM automation (keep it SHORT; long DMs don't get read)
 
 ```
 Here you go 👇
@@ -59,7 +59,7 @@ Post structure (see `substack.md` for the image steps):
 5. "Before you start" in 2 or 3 steps.
 6. One section per item: image (the browser window cropped from the slide), **What it does**, **Use it for**, the command, **Try this prompt** (a quote), and a credit link to the creator.
 7. "How I use them together": a simple order.
-8. A close that asks people to subscribe + the Instagram handle. Don't promise how often Hari posts unless he says so.
+8. A close that asks people to subscribe + the Instagram handle. Don't promise how often the user posts unless they say so.
 
 Substack Note (pick one):
 - Short: `[Problem in 1 line.]\n\n[N] free [things] fix that. [Effort].\n\nI wrote a simple guide: what each one does, when to use it, and a prompt to try.\n\n👇` + attach the post.

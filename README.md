@@ -1,38 +1,108 @@
 # brainbyte-carousel
 
-A Claude Code skill that makes animated Instagram carousels in the **BrainByte by Hari** style ([@brainbytebyhari](https://www.instagram.com/brainbytebyhari/)).
+A Claude Code skill that makes Instagram carousels with **your** name, photo and handle at the top. It has two styles:
 
-- Off-white background, big black + grey headlines, real website screenshots in a browser window with a moving camera, a terminal that types the install command, stat badges, an orbiting cover, and a "Comment KEYWORD" final slide.
-- Each slide is rendered to a **1080x1440 MP4 + PNG** (8 s, 30 fps), ready to post as one Instagram carousel.
-- It also writes the caption, a short DM automation message, a Substack post and a Substack Note.
+| Style | What you get |
+|---|---|
+| **Plain** | Still PNGs. Each slide: your name and photo, a big black + grey heading, a real screenshot of the website, a stat badge, and `Comment "KEYWORD" to get it in your DM.` at the bottom. |
+| **Motion** | 8-second MP4s. The camera moves over the screenshot, the badge counts up, a black terminal box types the install command, and the cover chips orbit. |
 
-## Install
+Every slide is **1080x1440** (Instagram 3:4), ready to post as one carousel. The skill also writes the caption, a short DM automation message, and (if you ask) a Substack post and Note.
+
+Made by [@brainbytebyhari](https://www.instagram.com/brainbytebyhari/).
+
+## Install (one time)
+
+Needs [Claude Code](https://claude.com/claude-code), Node 18+, Google Chrome and ffmpeg (`brew install ffmpeg` on Mac).
 
 ```bash
 git clone https://github.com/harisankar-s/brainbyte-carousel ~/.claude/skills/brainbyte-carousel
+```
+
+```bash
 cd ~/.claude/skills/brainbyte-carousel/scripts && npm install
 ```
 
-Needs Node 18+, Google Chrome and ffmpeg (`brew install ffmpeg`). Set `CHROME=/path/to/chrome` if Chrome is not in the default place.
+Set `CHROME=/path/to/chrome` if Chrome is not in the default place.
 
-## Use
+## Prompts: copy, paste, edit the parts in [brackets]
 
-Ask Claude: *"Make a carousel about these 7 tools…"* or *"make it like my last carousel"*. The skill handles the rest.
+Open Claude Code in an empty folder and paste one of these.
 
-By hand:
+### 1. Set up your brand (first time only)
 
-```bash
-node scripts/new.mjs ~/my-carousel                 # new folder from the template
-# edit ~/my-carousel/content.js and shots.json
-node scripts/capture.mjs ~/my-carousel             # screenshots, icons, avatars
-node scripts/render.mjs ~/my-carousel snap         # quick check: snaps/sheet-*.png
-node scripts/render.mjs ~/my-carousel motion       # motion carousel: export/slide-XX.mp4 + .png
-node scripts/render.mjs ~/my-carousel plain        # plain carousel: export-plain/slide-XX.png (no motion, keyword on every slide)
+```text
+Set up my brainbyte-carousel brand.
+Name: [Your Name]
+Instagram handle: [@yourhandle]
+Photo: [/full/path/to/your-photo.jpg]
+Verified tick: [yes/no]
+Follow line: [Follow @yourhandle for more AI tools.]
 ```
 
-Open `~/my-carousel/index.html?s=3` in a browser to watch slide 4 live.
+Your details are saved in `my-brand/` inside the skill folder. That folder is git-ignored, so your photo never gets pushed. If you skip this step, Claude will ask you for these the first time you make a carousel.
 
-`examples/claude-design-skills` is the first carousel made with it (9 Claude design skills). Start from it with `node scripts/new.mjs ~/x --example claude-design-skills`.
+### 2. Plain carousel
+
+```text
+Make a plain carousel.
+Keyword: [LEARN]
+Topic: [Free AI courses you can take this week]
+Items:
+1. [Microsoft AI For Beginners] - [https://github.com/microsoft/AI-For-Beginners]
+2. [Elements of AI] - [https://www.elementsofai.com]
+3. [Hugging Face LLM Course] - [https://huggingface.co/learn/llm-course]
+```
+
+### 3. Motion carousel
+
+```text
+Make a motion carousel.
+Keyword: [SKILLS]
+Topic: [Claude skills that make your designs look better]
+Items (name - link - install command):
+1. [Taste] - [https://tasteskill.dev] - [npx skills add leonxlnx/taste-skill]
+2. [Frontend Design] - [https://skills.sh] - [npx skills add anthropics/skills --skill frontend-design]
+3. [UI UX Pro Max] - [https://uupm.cc] - [npx skills add nextlevelbuilder/ui-ux-pro-max-skill]
+```
+
+For motion, give each item an install command or a repo link. That is what the black terminal box types.
+
+### 4. From someone else's post
+
+```text
+Make a [plain/motion] carousel from these screenshots. Keyword: [GUIDE].
+Rewrite it in my style and my words, and check every link and number on the real sites.
+[attach the screenshots]
+```
+
+### 5. Extras
+
+```text
+Write the Instagram caption and a short DM message for this carousel.
+```
+
+```text
+Turn this carousel into a Substack post and a Substack Note.
+```
+
+When it's done, Claude tells you where the files are. **Plain** PNGs are in `export-plain/` and **motion** MP4s are in `export/`. On your phone, select all of them in order in one Instagram **Post** (not a Reel) and keep the 3:4 crop. For motion, add music in the app.
+
+## By hand (without Claude)
+
+```bash
+node scripts/setup.mjs --name "Your Name" --handle "@you" --photo ~/me.jpg --verified   # once
+node scripts/new.mjs ~/my-carousel                 # new folder with your brand filled in
+# edit ~/my-carousel/content.js and shots.json
+node scripts/capture.mjs ~/my-carousel             # screenshots, icons, avatars
+node scripts/render.mjs ~/my-carousel snap         # quick check: snaps/sheet-*.png  (PLAIN=1 for plain)
+node scripts/render.mjs ~/my-carousel plain        # plain: export-plain/slide-XX.png
+node scripts/render.mjs ~/my-carousel motion       # motion: export/slide-XX.mp4 + .png
+```
+
+Open `~/my-carousel/index.html?s=3` in a browser to watch slide 4 live (add `&plain=1` for the plain look).
+
+`examples/claude-design-skills` is a finished motion carousel (9 Claude design skills). Start from it with `node scripts/new.mjs ~/x --example claude-design-skills`.
 
 ## Files
 
@@ -40,6 +110,7 @@ Open `~/my-carousel/index.html?s=3` in a browser to watch slide 4 live.
 |---|---|
 | `SKILL.md` | the workflow Claude follows |
 | `references/` | design system, copy playbook, Substack steps |
-| `template/` | the carousel page (GSAP, config-driven) + avatar |
-| `scripts/` | new, capture, render |
+| `template/` | the carousel page (GSAP, config-driven) + placeholder avatar |
+| `scripts/` | setup, new, capture, render |
+| `brand.example.json` | the brand fields; your real one lives in `my-brand/` (git-ignored) |
 | `examples/` | finished carousel configs |

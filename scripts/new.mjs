@@ -1,13 +1,13 @@
 // Start a new carousel folder from the template.
 //   node new.mjs <folder> [--example claude-design-skills]
-// Copies template/index.html + template/assets/avatar.png, and a starter content.js
-// (or the named example's content.js + shots.json).
-import { mkdir, copyFile, writeFile, access } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
+// Copies template/index.html, YOUR avatar (my-brand/, see setup.mjs) and a starter content.js
+// (or the named example's content.js + shots.json) with your name/handle filled in.
+import { mkdir, copyFile, writeFile, readFile, access } from 'node:fs/promises';
 import path from 'node:path';
+import { skill, loadBrand, brandLine } from './brand.mjs';
 
-const here = path.dirname(fileURLToPath(import.meta.url));
-const skill = path.resolve(here, '..');
+const brand = await loadBrand();
+if (!brand.isMine) console.log('NOTE: no brand set up, using placeholders. Run: node setup.mjs --name "..." --handle "@..." --photo photo.jpg');
 const args = process.argv.slice(2);
 const dir = args[0];
 if (!dir) { console.log('usage: node new.mjs <folder> [--example <name>]'); process.exit(1); }
@@ -17,16 +17,17 @@ const example = exIdx > -1 ? args[exIdx + 1] : null;
 const out = path.resolve(dir);
 await mkdir(path.join(out, 'assets'), { recursive: true });
 await copyFile(path.join(skill, 'template/index.html'), path.join(out, 'index.html'));
-await copyFile(path.join(skill, 'template/assets/avatar.png'), path.join(out, 'assets/avatar.png'));
+await copyFile(brand.avatarSrc, path.join(out, 'assets/avatar.png'));
 
 const exists = async p => { try { await access(p); return true; } catch { return false; } };
 if (example) {
   const ex = path.join(skill, 'examples', example);
-  await copyFile(path.join(ex, 'content.js'), path.join(out, 'content.js'));
+  const src = await readFile(path.join(ex, 'content.js'), 'utf8');
+  await writeFile(path.join(out, 'content.js'), src.replace(/brand:\s*\{[^}]*\},/, brandLine(brand)));
   if (await exists(path.join(ex, 'shots.json'))) await copyFile(path.join(ex, 'shots.json'), path.join(out, 'shots.json'));
 } else if (!(await exists(path.join(out, 'content.js')))) {
   await writeFile(path.join(out, 'content.js'), `window.CAROUSEL = {
-  brand: { name: 'Harisankar Sivankutty', handle: '@brainbytebyhari', avatar: 'assets/avatar.png', verified: true },
+  ${brandLine(brand)}
   duration: 8,
   keyword: 'KEYWORD',
   labels: { item: 'Tool', useFor: 'USE IT FOR', swipeNext: 'Swipe for the next one', swipeLast: 'Swipe to get all', statLabel: 'users', added: 'Added' },
@@ -41,4 +42,4 @@ if (example) {
 `);
   await writeFile(path.join(out, 'shots.json'), JSON.stringify({ shots: [], downloads: [], avatars: [] }, null, 2) + '\n');
 }
-console.log('created', out);
+console.log('created', out, '| brand:', brand.name, brand.handle);

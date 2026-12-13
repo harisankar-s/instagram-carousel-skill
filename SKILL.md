@@ -1,15 +1,22 @@
 ---
 name: brainbyte-carousel
-description: Make an Instagram carousel, PLAIN (still PNGs with a "Comment KEYWORD" line on every slide) or MOTION (animated MP4s with a typing black terminal box), in the BrainByte by Hari house style (@brainbytebyhari) - warm off-white background, a big centered black headline with a grey second line, real website screenshots inside a browser window with a moving camera, a black terminal that types the install command, floating stat badges, an orbiting cover and a "Comment KEYWORD" final slide. Renders each slide to a 1080x1440 MP4 + PNG. Also writes the caption, the DM automation message, a Substack post and a Substack Note. Use whenever Hari asks for a carousel, a "plain carousel", a "motion carousel", an Instagram post with slides, a "list of tools/skills/repos/videos" post, or says "make it like my last carousel".
+description: Make an Instagram carousel, PLAIN (still PNGs with a "Comment KEYWORD" line on every slide) or MOTION (animated MP4s with a typing black terminal box), in the BrainByte house style - the user's own name, photo and handle at the top, warm off-white background, a big centered black headline with a grey second line, real website screenshots inside a browser window with a moving camera, a black terminal that types the install command, floating stat badges, an orbiting cover and a "Comment KEYWORD" final slide. Renders each slide to a 1080x1440 MP4 + PNG. Also writes the caption, the DM automation message, a Substack post and a Substack Note. Use whenever the user asks for a carousel, a "plain carousel", a "motion carousel", an Instagram post with slides, a "list of tools/skills/repos/videos" post, or says "make it like my last carousel".
 ---
 
 # BrainByte carousel
 
+## First run: the user's brand
+
+Before the first carousel, check `<skill>/my-brand/brand.json` exists (`node <skill>/scripts/setup.mjs` with no arguments prints the current brand).
+If it does not, ask the user for their **name**, **Instagram handle**, **profile photo path** and whether they have a **verified tick**, then run:
+`node <skill>/scripts/setup.mjs --name "Their Name" --handle "@theirhandle" --photo /path/to/photo.jpg [--verified] [--follow "Follow @theirhandle for more AI tools."]`
+This saves to `my-brand/` (git-ignored, never pushed). `new.mjs` then fills the name, handle, tick and photo into every new carousel. Never type a brand into `content.js` by hand, and never use the placeholders (`Your Name`, `@yourhandle`) in a real post.
+
 ## Two styles: PLAIN or MOTION
 
-Hari says which one. If he does not, ask.
+The user says which one. If they do not, ask.
 
-- **"plain carousel"**: still PNGs, like the LEARN "Stop Paying For AI Courses" post. Each item slide: name + photo at the top, the black/grey course heading, one sub line, the website screenshot (captured from the item's URL) shown wide, the stat badge, the `BEST FOR` line, and `Comment "KEYWORD" to get it in your DM.` at the bottom. No terminal box. Render: `render.mjs <folder> plain` -> `export-plain/slide-XX.png` (takes seconds).
+- **"plain carousel"**: still PNGs, like a "free AI courses" post. Each item slide: the user's name + photo at the top, the black/grey course heading, one sub line, the website screenshot (captured from the item's URL) shown wide, the stat badge, the `BEST FOR` line, and `Comment "KEYWORD" to get it in your DM.` at the bottom. No terminal box. Render: `render.mjs <folder> plain` -> `export-plain/slide-XX.png` (takes seconds).
 - **"motion carousel"**: 8 s MP4 per slide: camera push-in on the screenshot, orange ring, count-up badge, the BLACK terminal box typing the install command (`cmd`), orbiting cover chips, swipe line. Render: `render.mjs <folder> motion` -> `export/slide-XX.mp4` + `.png`. Give every item a `cmd` (install command or repo URL) for the black box.
 
 Both styles use the same `content.js`, so one folder can produce both. In plain, the screenshot uses the first `cam` framing (the whole page); to frame it differently add `still: [scale, x, y]` to that item. Same units as a `cam` key: `[.65, 0, 0]` shows the whole 1440px page.
@@ -23,13 +30,13 @@ The design spec is in `references/design-system.md`. The copy rules (hooks, capt
 2. **One slide per item** (5 to 10 items works best): eyebrow `ITEM 01 / 09 · BY CREATOR`, black name line, grey benefit line ending in a period, one sub sentence, a browser window with real media, an optional stat badge, an optional typing terminal command, a `USE IT FOR` line, and "Swipe for the next …".
 3. **CTA**: "Your Turn", "Want All N / [Things]?", a numbered 2-column list of every item, a black "Comment “KEYWORD”" pill, a "send this to…" line, Save / Share / Follow pills, and the handle.
 
-Brand (do not change unless Hari asks): name **Harisankar Sivankutty**, blue verified tick, handle **@brainbytebyhari**, photo in `template/assets/avatar.png`.
+Brand: comes from `my-brand/brand.json` (see First run). Do not change it unless the user asks.
 
 ## Workflow
 
 Scripts are in `scripts/` (run `npm install` there once; needs Node 18+, Google Chrome and ffmpeg). `<skill>` is this skill's folder.
 
-1. **Get the content.** Hari usually sends a topic, a list or screenshots of someone else's post. Pull out the items, their creators, links, commands and stats. Check facts and numbers on the real sites, and say which numbers you could not check. Rewrite the copy in simple English, in Hari's voice, not copied word for word.
+1. **Get the content.** The user usually sends a topic, a list or screenshots of someone else's post. Pull out the items, their creators, links, commands and stats. Check facts and numbers on the real sites, and say which numbers you could not check. Rewrite the copy in simple English, in the user's voice, not copied word for word.
 2. **Start a folder:** `node <skill>/scripts/new.mjs <folder>` (or `--example claude-design-skills` to start from the reference carousel).
 3. **Write `content.js`** (see `examples/claude-design-skills/content.js`, which documents every field). Choose media for each item:
    - a real website, docs page or GitHub page → `shot` (best: it looks real and proves the claim)
@@ -40,8 +47,8 @@ Scripts are in `scripts/` (run `npm install` there once; needs Node 18+, Google 
 6. **Render:**
    - Motion: `node <skill>/scripts/render.mjs <folder> motion` (about 30 s per slide; run it in the background). Output: `export/slide-XX.mp4` and `.png`.
    - Plain: `node <skill>/scripts/render.mjs <folder> plain`. Output: `export-plain/slide-XX.png`. LOOK at every PNG, since a still has no motion to hide a bad crop. For a plain snap check use `PLAIN=1 node render.mjs <folder> snap`.
-7. **Write the copy** from `references/copy-playbook.md`: Instagram caption, a short DM automation message (Hari prefers SHORT DMs: top 2 items + one link), the public comment replies, and on request the Substack post (`references/substack.md`) and a Note.
-8. **Tell Hari how to post:** for plain, select all PNGs from `export-plain/` together in one Post, in order, keep the 3:4 crop. For motion, select all MP4s together in one Post on the phone app (not Reel), in order, keep the 3:4 crop, add music in the app (the web can't add music).
+7. **Write the copy** from `references/copy-playbook.md`: Instagram caption, a short DM automation message (keep DMs SHORT: top 2 items + one link), the public comment replies, and on request the Substack post (`references/substack.md`) and a Note.
+8. **Tell the user how to post:** for plain, select all PNGs from `export-plain/` together in one Post, in order, keep the 3:4 crop. For motion, select all MP4s together in one Post on the phone app (not Reel), in order, keep the 3:4 crop, add music in the app (the web can't add music).
 
 ## Hard rules
 
@@ -50,5 +57,5 @@ Scripts are in `scripts/` (run `npm install` there once; needs Node 18+, Google 
 - One idea per slide. No paragraphs. The sub line is one sentence.
 - Real screenshots over mockups. Keep the camera moving slowly (push in or scroll) for the whole slide.
 - A stat badge number must match what the screenshot shows.
-- Never copy another creator's name, face or exact wording. The layout and style are Hari's house style.
+- Never copy another creator's name, face or exact wording. The layout and style are this skill's house style.
 - Use simple English everywhere (slides, caption, DM, Substack).

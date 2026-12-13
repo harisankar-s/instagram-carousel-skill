@@ -12,7 +12,7 @@
     html: static HTML string
 */
 window.CAROUSEL = {
-  brand: { name: 'Harisankar Sivankutty', handle: '@brainbytebyhari', avatar: 'assets/avatar.png', verified: true },
+  brand: { name: 'Your Name', handle: '@yourhandle', avatar: 'assets/avatar.png', verified: false },   // new.mjs fills this from your brand
   duration: 8,
   keyword: 'DESIGN',
   labels: { item: 'Skill', useFor: 'USE IT FOR', swipeNext: 'Swipe for the next skill', swipeLast: 'Swipe to get all 9', statLabel: 'installs', added: 'Added' },
