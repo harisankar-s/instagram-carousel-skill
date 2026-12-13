@@ -9,27 +9,27 @@
 <!-- PLAIN style: a simple text post per slide. Same content.js as the motion style. -->
 <script src="content.js"></script>
 <style>
-:root{ --bg:#FBF9F7; --ink:#1C1C1E; --soft:#3A3A3C; --grey:#6E6E73; --body:'Inter',sans-serif; }
+:root{ --bg:#FDF3F2; --ink:#1F1F21; --soft:#2E2E30; --grey:#4A4A4D; --body:'Inter',sans-serif; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#ddd}
 body{width:1080px;height:1440px;overflow:hidden}
 #stage{position:relative;width:1080px;height:1440px;background:var(--bg);font-family:var(--body);color:var(--soft);
-  display:flex;flex-direction:column;justify-content:center;padding:0 96px}
-#blk{display:flex;flex-direction:column;gap:44px}
-.hdr{display:flex;align-items:center;gap:26px}
-.hdr .av{width:128px;height:128px;border-radius:50%;overflow:hidden;flex:none;background:#ddd}
+  display:flex;flex-direction:column;justify-content:center;padding:0 100px}
+#blk{display:flex;flex-direction:column;gap:48px}
+.hdr{display:flex;align-items:center;gap:14px}
+.hdr .av{width:104px;height:104px;border-radius:50%;overflow:hidden;flex:none;background:#ddd}
 .hdr .av img{width:100%;height:100%;object-fit:cover}
-.hdr .nm{font:700 40px/1.15 var(--body);color:var(--ink);display:flex;align-items:center;gap:10px}
-.hdr .vf{width:38px;height:38px}
-.hdr .hd{font:400 37px/1.2 var(--body);color:var(--grey)}
-.tx{font:400 var(--fs,58px)/1.36 var(--body);color:var(--soft);letter-spacing:-.005em}
-.tx p + p{margin-top:.75em}
+.hdr .nm{font:600 31px/1.25 var(--body);color:var(--ink);display:flex;align-items:center;gap:8px}
+.hdr .vf{width:32px;height:32px}
+.hdr .hd{font:400 31px/1.25 var(--body);color:var(--grey)}
+.tx{font:400 var(--fs,52px)/1.4 var(--body);color:var(--soft);letter-spacing:-.003em}
+.tx p + p{margin-top:1.05em}
 .tx.h{color:var(--ink)}
 .tx ol{list-style:none}
 .tx ol li{margin:.18em 0}
-.shot{width:100%;height:var(--ih,560px);border:4px solid #111;border-radius:26px;overflow:hidden;background:#fff}
+.shot{width:100%;height:var(--ih,540px);border:3px solid #111;border-radius:22px;overflow:hidden;background:#fff}
 .shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.kw{font:400 var(--fs,58px)/1.3 var(--body);color:var(--soft)}
+.kw{font:400 var(--fs,52px)/1.4 var(--body);color:var(--soft)}
 </style>
 </head>
 <body>
@@ -70,10 +70,10 @@ if (S === 0) {
 // shrink text (and the image) until the block fits the slide
 function fit(){
   const st = document.getElementById('stage');
-  let fs = 58, ih = 560;
+  let fs = 52, ih = 540;
   const set = () => { st.style.setProperty('--fs', fs + 'px'); st.style.setProperty('--ih', ih + 'px'); };
   set();
-  while (blk.offsetHeight > 1300 && fs > 36) { fs -= 2; ih = Math.max(400, ih - 12); set(); }
+  while (blk.offsetHeight > 1300 && fs > 34) { fs -= 2; ih = Math.max(380, ih - 14); set(); }
 }
 const imgs = () => Promise.all(Array.from(document.images).map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
 window.OPENER = { W:1080, H:1440, DURATION:1, TOTAL, ready:false, imgsReady:false, seek:()=>{} };
