@@ -17,6 +17,7 @@ const example = exIdx > -1 ? args[exIdx + 1] : null;
 const out = path.resolve(dir);
 await mkdir(path.join(out, 'assets'), { recursive: true });
 await copyFile(path.join(skill, 'template/index.html'), path.join(out, 'index.html'));
+await copyFile(path.join(skill, 'template/plain.html'), path.join(out, 'plain.html'));
 await copyFile(brand.avatarSrc, path.join(out, 'assets/avatar.png'));
 
 const exists = async p => { try { await access(p); return true; } catch { return false; } };

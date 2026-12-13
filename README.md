@@ -4,12 +4,12 @@ A Claude Code skill that makes Instagram carousels with **your** name, photo and
 
 | Style | What you get |
 |---|---|
-| **Plain** | Still PNGs. Each slide: your name and photo, a big black + grey heading, a real screenshot of the website, a stat badge, and `Comment "KEYWORD" to get it in your DM.` at the bottom. |
+| **Plain** | A simple text post per slide (still PNGs): your photo, name and handle, `1/ Course Name (Creator):`, one sentence, a screenshot of the website in a black-bordered box, and `Comment "KEYWORD" to get it in your DM.` |
 | **Motion** | 8-second MP4s. The camera moves over the screenshot, the badge counts up, a black terminal box types the install command, and the cover chips orbit. |
 
 ### Plain carousel
 
-![Plain carousel example: cover, two course slides with a Comment LEARN line, and the final slide](docs/plain-example.png)
+![Plain carousel example: a simple text post per slide with the name at the top, the course title, one sentence, a website screenshot and the Comment LEARN line](docs/plain-example.png)
 
 ### Motion carousel
 
@@ -107,12 +107,12 @@ node scripts/setup.mjs --name "Your Name" --handle "@you" --photo ~/me.jpg --ver
 node scripts/new.mjs ~/my-carousel                 # new folder with your brand filled in
 # edit ~/my-carousel/content.js and shots.json
 node scripts/capture.mjs ~/my-carousel             # screenshots, icons, avatars
-node scripts/render.mjs ~/my-carousel snap         # quick check: snaps/sheet-*.png  (PLAIN=1 for plain)
+node scripts/render.mjs ~/my-carousel snap         # quick check of motion: snaps/sheet-*.png
 node scripts/render.mjs ~/my-carousel plain        # plain: export-plain/slide-XX.png
 node scripts/render.mjs ~/my-carousel motion       # motion: export/slide-XX.mp4 + .png
 ```
 
-Open `~/my-carousel/index.html?s=3` in a browser to watch slide 4 live (add `&plain=1` for the plain look).
+Open `~/my-carousel/index.html?s=3` in a browser to watch slide 4 live (open `plain.html?s=3` for the plain look).
 
 `examples/claude-design-skills` is a finished motion carousel (9 Claude design skills). Start from it with `node scripts/new.mjs ~/x --example claude-design-skills`.
 

@@ -62,8 +62,6 @@ body{width:1080px;height:1440px;overflow:hidden}
 .use .v{font:500 31px/1.2 var(--body);color:var(--ink)}
 .foot{position:absolute;left:0;right:0;top:1316px;display:flex;justify-content:center;align-items:center;gap:30px}
 .arrow{width:74px;height:74px;border-radius:50%;border:2.5px solid var(--ink);display:grid;place-items:center}
-.foot.kwl{font:500 38px/1.2 var(--body);color:var(--ink);letter-spacing:-.01em}
-.foot.kwl b{font-weight:800;color:var(--orange2)}
 .foot .t{font:500 27px/1 var(--mono);letter-spacing:.48em;text-transform:uppercase;white-space:nowrap}
 .chip{position:absolute;display:flex;align-items:center;gap:14px;background:#fff;border:1.5px solid #EEE9E3;border-radius:22px;padding:11px 24px 11px 11px;box-shadow:0 14px 30px -14px rgba(40,30,20,.28);font:700 27px/1 var(--head);letter-spacing:-.03em;white-space:nowrap}
 .chip .ic{width:50px;height:50px;border-radius:50%;overflow:hidden;flex:none}
@@ -85,11 +83,8 @@ const P = new URLSearchParams(location.search);
 const ITEMS = CFG.items, N = ITEMS.length, TOTAL = N + 2;
 const S = Math.max(0, Math.min(TOTAL-1, Number(P.get('s') || 0)));
 const CLEAN = P.has('clean');
-/* PLAIN style: no terminal box, keyword line instead of the swipe line (rendered as stills) */
-const PLAIN = P.has('plain') || CFG.style === 'plain';
-if (PLAIN){ ITEMS.forEach(x => delete x.cmd); if (CFG.cover) delete CFG.cover.cmd; }
 const DUR = CFG.duration || 8;
-const L = Object.assign({item:'Item', useFor:'Use it for', swipeNext:'Swipe for the next one', swipeLast:'Swipe to get all', statLabel:'installs', added:'Added', kwLine:'Comment “{k}” to get it in your DM.'}, CFG.labels || {});
+const L = Object.assign({item:'Item', useFor:'Use it for', swipeNext:'Swipe for the next one', swipeLast:'Swipe to get all', statLabel:'installs', added:'Added'}, CFG.labels || {});
 const $ = (q, r=document) => r.querySelector(q);
 const $$ = (q, r=document) => Array.from(r.querySelectorAll(q));
 const pad = n => String(n).padStart(2,'0');
@@ -174,7 +169,7 @@ function item(i){
   ${s.stat ? `<div class="badge">${ic(s.icon)}<div><div class="n">0</div><div class="u">${s.statLabel || L.statLabel}</div></div></div>` : ''}
   ${s.cmd ? `<div class="term"><span class="pr">$</span><span class="ct"><span class="tt"></span><span class="caret"></span></span><div class="added"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>${L.added}</div></div>` : ''}
   ${s.use ? `<div class="use" style="${s.cmd ? '' : 'top:1060px'}"><span class="k">${L.useFor}</span><span class="v">${s.use}</span></div>` : ''}
-  ${PLAIN ? `<div class="foot kwl"><span>${L.kwLine.replace('{k}', `<b>${CFG.keyword}</b>`)}</span></div>` : `<div class="foot">${ARROW}<div class="t">${last ? L.swipeLast : L.swipeNext}</div></div>`}`;
+  <div class="foot">${ARROW}<div class="t">${last ? L.swipeLast : L.swipeNext}</div></div>`;
   fit($('.sub'), 1020, 24);
 
   headIn(.25);

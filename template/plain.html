@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plain carousel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=block" rel="stylesheet">
+<!-- PLAIN style: a simple text post per slide. Same content.js as the motion style. -->
+<script src="content.js"></script>
+<style>
+:root{ --bg:#FBF9F7; --ink:#1C1C1E; --soft:#3A3A3C; --grey:#6E6E73; --body:'Inter',sans-serif; }
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#ddd}
+body{width:1080px;height:1440px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1440px;background:var(--bg);font-family:var(--body);color:var(--soft);
+  display:flex;flex-direction:column;justify-content:center;padding:0 96px}
+#blk{display:flex;flex-direction:column;gap:44px}
+.hdr{display:flex;align-items:center;gap:26px}
+.hdr .av{width:128px;height:128px;border-radius:50%;overflow:hidden;flex:none;background:#ddd}
+.hdr .av img{width:100%;height:100%;object-fit:cover}
+.hdr .nm{font:700 40px/1.15 var(--body);color:var(--ink);display:flex;align-items:center;gap:10px}
+.hdr .vf{width:38px;height:38px}
+.hdr .hd{font:400 37px/1.2 var(--body);color:var(--grey)}
+.tx{font:400 var(--fs,58px)/1.36 var(--body);color:var(--soft);letter-spacing:-.005em}
+.tx p + p{margin-top:.75em}
+.tx.h{color:var(--ink)}
+.tx ol{list-style:none}
+.tx ol li{margin:.18em 0}
+.shot{width:100%;height:var(--ih,560px);border:4px solid #111;border-radius:26px;overflow:hidden;background:#fff}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.kw{font:400 var(--fs,58px)/1.3 var(--body);color:var(--soft)}
+</style>
+</head>
+<body>
+<div id="stage"><div id="blk"></div></div>
+<script>
+(function(){
+const CFG = window.CAROUSEL, ITEMS = CFG.items, N = ITEMS.length, TOTAL = N + 2;
+const P = new URLSearchParams(location.search);
+const S = Math.max(0, Math.min(TOTAL-1, Number(P.get('s') || 0)));
+const b = CFG.brand || {};
+const plain = CFG.plain || {};
+const VERIFIED = `<svg class="vf" viewBox="0 0 24 24"><path fill="#1D9BF0" d="M12 1.5l2.4 1.8 3-.2.9 2.9 2.5 1.7-1 2.8 1 2.8-2.5 1.7-.9 2.9-3-.2L12 20.5l-2.4-1.8-3 .2-.9-2.9-2.5-1.7 1-2.8-1-2.8 2.5-1.7.9-2.9 3 .2z"/><path d="M8 11.5l2.8 2.8L16.3 8.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const kwLine = (plain.kwLine || 'Comment “{k}” to get it in your DM.').replace('{k}', CFG.keyword);
+const hdr = `<div class="hdr"><div class="av"><img src="${b.avatar}"></div><div><div class="nm">${b.name}${b.verified ? VERIFIED : ''}</div><div class="hd">${b.handle}</div></div></div>`;
+const blk = document.getElementById('blk');
+
+// Text for each slide. Any field can be overridden in content.js:
+//   cover.plain: ["paragraph 1", "paragraph 2"]   item.plainTitle / item.plainText / item.plainImage   cta.plain: ["...", ...]
+const c = CFG.cover || {}, cta = CFG.cta || {};
+if (S === 0) {
+  const paras = c.plain || [`${c.l1} ${c.l2}`.replace(/\s+/g,' ').trim(), c.sub].filter(Boolean);
+  blk.innerHTML = hdr + `<div class="tx">${paras.map(p => `<p>${p}</p>`).join('')}</div>`;
+} else if (S <= N) {
+  const it = ITEMS[S-1];
+  const by = it.by && it.by.toLowerCase() !== String(it.l1).toLowerCase() ? ` (${it.by})` : '';
+  const title = it.plainTitle || `${S}/ ${it.l1}${by}:`;
+  const text = it.plainText || it.sub || '';
+  const img = it.plainImage || (it.shot && it.shot.src);
+  blk.innerHTML = hdr + `<div class="tx h">${title}</div><div class="tx">${text}</div>`
+    + (img ? `<div class="shot"><img src="${img}"></div>` : '')
+    + `<div class="kw">${kwLine}</div>`;
+} else {
+  const paras = cta.plain || [`Want all ${N}? Here's the full list:`];
+  const list = ITEMS.map((it, i) => `<li>${i+1}. ${it.l1}${it.by && it.by.toLowerCase() !== String(it.l1).toLowerCase() ? ` (${it.by})` : ''}</li>`).join('');
+  blk.innerHTML = hdr + `<div class="tx">${paras.map(p => `<p>${p}</p>`).join('')}<ol style="margin-top:.6em">${list}</ol></div><div class="kw">${kwLine}</div>`;
+}
+
+// shrink text (and the image) until the block fits the slide
+function fit(){
+  const st = document.getElementById('stage');
+  let fs = 58, ih = 560;
+  const set = () => { st.style.setProperty('--fs', fs + 'px'); st.style.setProperty('--ih', ih + 'px'); };
+  set();
+  while (blk.offsetHeight > 1300 && fs > 36) { fs -= 2; ih = Math.max(400, ih - 12); set(); }
+}
+const imgs = () => Promise.all(Array.from(document.images).map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
+window.OPENER = { W:1080, H:1440, DURATION:1, TOTAL, ready:false, imgsReady:false, seek:()=>{} };
+document.fonts.ready.then(imgs).then(() => { fit(); window.OPENER.ready = true; window.OPENER.imgsReady = true; });
+})();
+</script>
+</body>
+</html>
