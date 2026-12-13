@@ -1,6 +1,6 @@
 # Design system
 
-Canvas **1080 x 1440** (Instagram 3:4). Everything below is in that pixel space and already built into `template/index.html`. Change content in `content.js`, not the template, unless the user asks for a design change (then change the template for all future carousels).
+Design canvas **1080 x 1440** (the motion template). `render.mjs` scales finished slides to Instagram's 4:5 **1080 x 1350**; the plain template is 1080 x 1350 natively. Everything below is in that pixel space and already built into `template/index.html`. Change content in `content.js`, not the template, unless the user asks for a design change (then change the template for all future carousels).
 
 ## Colors
 

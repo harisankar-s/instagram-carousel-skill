@@ -67,7 +67,7 @@ Substack Note (pick one):
 
 ## Posting
 
-- Phone app → **+ → Post** (not Reel) → multi-select → pick slides **in order** → keep the full 3:4 crop → add music in the app → caption → Share.
+- Phone app → **+ → Post** (not Reel) → multi-select → pick slides **in order** → keep the original 4:5 crop (the files are already 1080x1350) → add music in the app → caption → Share.
 - Several videos selected together = a carousel. One video on its own = a Reel.
 - The web/Business Suite can't add music. Post from the phone.
 - If a video fails, use the PNG for that slide (photos and videos can be mixed).

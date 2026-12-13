@@ -12,8 +12,8 @@
 :root{ --bg:#FDF3F2; --ink:#1F1F21; --soft:#2E2E30; --grey:#4A4A4D; --body:'Inter',sans-serif; }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:#ddd}
-body{width:1080px;height:1440px;overflow:hidden}
-#stage{position:relative;width:1080px;height:1440px;background:var(--bg);font-family:var(--body);color:var(--soft);
+body{width:1080px;height:1350px;overflow:hidden}
+#stage{position:relative;width:1080px;height:1350px;background:var(--bg);font-family:var(--body);color:var(--soft);
   display:flex;flex-direction:column;justify-content:center;padding:0 100px}
 #blk{display:flex;flex-direction:column;gap:48px}
 .hdr{display:flex;align-items:center;gap:14px}
@@ -73,10 +73,10 @@ function fit(){
   let fs = 52, ih = 540;
   const set = () => { st.style.setProperty('--fs', fs + 'px'); st.style.setProperty('--ih', ih + 'px'); };
   set();
-  while (blk.offsetHeight > 1300 && fs > 34) { fs -= 2; ih = Math.max(380, ih - 14); set(); }
+  while (blk.offsetHeight > 1230 && fs > 34) { fs -= 2; ih = Math.max(380, ih - 14); set(); }
 }
 const imgs = () => Promise.all(Array.from(document.images).map(i => i.complete ? 0 : new Promise(r => { i.onload = i.onerror = r; })));
-window.OPENER = { W:1080, H:1440, DURATION:1, TOTAL, ready:false, imgsReady:false, seek:()=>{} };
+window.OPENER = { W:1080, H:1350, DURATION:1, TOTAL, ready:false, imgsReady:false, seek:()=>{} };
 document.fonts.ready.then(imgs).then(() => { fit(); window.OPENER.ready = true; window.OPENER.imgsReady = true; });
 })();
 </script>

@@ -19,7 +19,7 @@ A Claude Code skill that makes Instagram carousels with **your** name, photo and
 
 *"Your Name" and the grey avatar are placeholders. After setup, your own name, handle and photo show there.*
 
-Every slide is **1080x1440** (Instagram 3:4), ready to post as one carousel. The skill also writes the caption, a short DM automation message, and (if you ask) a Substack post and Note.
+Every slide is exported at **1080x1350 (4:5)**, the Instagram post size that works in the app, on the web and in schedulers. Videos are H.264 MP4, 30 fps, 8 s each, and a post can hold up to 20 slides. The skill also writes the caption, a short DM automation message, and (if you ask) a Substack post and Note.
 
 Made by [@brainbytebyhari](https://www.instagram.com/brainbytebyhari/).
 
@@ -98,7 +98,7 @@ Write the Instagram caption and a short DM message for this carousel.
 Turn this carousel into a Substack post and a Substack Note.
 ```
 
-When it's done, Claude tells you where the files are. **Plain** PNGs are in `export-plain/` and **motion** MP4s are in `export/`. On your phone, select all of them in order in one Instagram **Post** (not a Reel) and keep the 3:4 crop. For motion, add music in the app.
+When it's done, Claude tells you where the files are. **Plain** PNGs are in `export-plain/` and **motion** MP4s are in `export/`. On your phone, select all of them in order in one Instagram **Post** (not a Reel) and keep the original (4:5) crop. For motion, add music in the app.
 
 ## By hand (without Claude)
 
@@ -109,7 +109,7 @@ node scripts/new.mjs ~/my-carousel                 # new folder with your brand 
 node scripts/capture.mjs ~/my-carousel             # screenshots, icons, avatars
 node scripts/render.mjs ~/my-carousel snap         # quick check of motion: snaps/sheet-*.png
 node scripts/render.mjs ~/my-carousel plain        # plain: export-plain/slide-XX.png
-node scripts/render.mjs ~/my-carousel motion       # motion: export/slide-XX.mp4 + .png
+node scripts/render.mjs ~/my-carousel motion       # motion: export/slide-XX.mp4 + .png (add --3x4 for 1080x1440)
 ```
 
 Open `~/my-carousel/index.html?s=3` in a browser to watch slide 4 live (open `plain.html?s=3` for the plain look).

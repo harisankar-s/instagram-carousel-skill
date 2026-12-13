@@ -7,15 +7,17 @@
 // slides: comma list of 0-based slide indexes (default all). times: seconds (default 1,3,7.9).
 // Each slide is a fixed-length MP4 (duration from content.js), 30 fps, 1080x1440, H.264 + silent AAC.
 import puppeteer from 'puppeteer-core';
-import { mkdir, rm } from 'node:fs/promises';
+import { mkdir, rm, rename } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
 import path from 'node:path';
 import { chromePath } from './chrome.mjs';
 
-const [dirArg, modeArg = 'snap', slidesArg, timesArg] = process.argv.slice(2);
+const argv = process.argv.slice(2);
+const KEEP34 = argv.includes('--3x4');            // motion only: keep the original 1080x1440 (3:4) instead of 4:5
+const [dirArg, modeArg = 'snap', slidesArg, timesArg] = argv.filter(a => !a.startsWith('--'));
 const mode = { video: 'motion', still: 'plain' }[modeArg] || modeArg;
-if (!dirArg) { console.log('usage: node render.mjs <folder> snap|motion|plain [slides] [times]'); process.exit(1); }
+if (!dirArg) { console.log('usage: node render.mjs <folder> snap|motion|plain [slides] [times] [--3x4]'); process.exit(1); }
 const root = path.resolve(dirArg);
 const PLAIN = mode === 'plain' || (mode === 'snap' && !!process.env.PLAIN);
 if (PLAIN) {   // the plain page lives next to index.html; copy it from the skill if the folder predates it
@@ -24,7 +26,11 @@ if (PLAIN) {   // the plain page lives next to index.html; copy it from the skil
   try { await access(dst); } catch { await copyFile(new URL('../template/plain.html', import.meta.url), dst); }
 }
 const html = pathToFileURL(path.join(root, PLAIN ? 'plain.html' : 'index.html')).href;
-const FPS = 30, W = 1080, H = 1440;
+const FPS = 30, W = 1080, H = PLAIN ? 1350 : 1440;
+// Instagram: every slide in one post must share one aspect ratio. 4:5 (1080x1350) works everywhere
+// (app, web, Meta Business Suite, schedulers). Motion is designed at 1080x1440, so it is scaled to
+// 1013x1350 and centred on the page colour; plain is designed at 1080x1350 directly.
+const IG = 'scale=1013:1350:flags=lanczos,pad=1080:1350:34:0:color=0xFBF9F7,setsar=1';
 const pad = n => String(n).padStart(2, '0');
 
 const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, args: ['--hide-scrollbars', '--force-color-profile=srgb'] });
@@ -49,6 +55,7 @@ await load(0);
 const TOTAL = await page.evaluate(() => window.OPENER.TOTAL);
 const DUR = await page.evaluate(() => window.OPENER.DURATION);
 const slides = slidesArg ? slidesArg.split(',').map(Number) : [...Array(TOTAL).keys()];
+if (TOTAL > 20) console.log(`WARNING: ${TOTAL} slides. Instagram allows at most 20 per post: cut to ${20 - 2} items or fewer.`);
 
 if (mode === 'snap') {
   const times = (timesArg || `1,3,${DUR - 0.1}`).split(',').map(Number);
@@ -92,10 +99,17 @@ if (mode === 'snap') {
       await page.screenshot({ path: path.join(fdir, `f${String(i).padStart(4, '0')}.png`), clip, optimizeForSpeed: true });
     }
     await seek(DUR - 0.001);
-    await page.screenshot({ path: path.join(out, `slide-${pad(s + 1)}.png`), clip });
+    const png = path.join(out, `slide-${pad(s + 1)}.png`);
+    await page.screenshot({ path: png, clip });
+    if (!KEEP34) {
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', png, '-vf', IG, png + '.tmp.png']);
+      await rename(png + '.tmp.png', png);
+    }
     execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(fdir, 'f%04d.png'),
       '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-shortest',
-      '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '64k',
+      ...(KEEP34 ? [] : ['-vf', IG]), '-r', String(FPS),
+      '-c:v', 'libx264', '-profile:v', 'high', '-level', '4.0', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
+      '-c:a', 'aac', '-b:a', '128k', '-ar', '44100',
       '-movflags', '+faststart', path.join(out, `slide-${pad(s + 1)}.mp4`)]);
     await rm(fdir, { recursive: true, force: true });
     console.log(`rendered slide ${s + 1}/${TOTAL}`);
