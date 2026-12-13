@@ -1,9 +1,18 @@
 ---
 name: brainbyte-carousel
-description: Make an animated Instagram carousel in the BrainByte by Hari house style (@brainbytebyhari) - warm off-white background, a big centered black headline with a grey second line, real website screenshots inside a browser window with a moving camera, a black terminal that types the install command, floating stat badges, an orbiting cover and a "Comment KEYWORD" final slide. Renders each slide to a 1080x1440 MP4 + PNG. Also writes the caption, the DM automation message, a Substack post and a Substack Note. Use whenever Hari asks for a carousel, an Instagram post with slides, a "list of tools/skills/repos/videos" post, or says "make it like my last carousel".
+description: Make an Instagram carousel, PLAIN (still PNGs with a "Comment KEYWORD" line on every slide) or MOTION (animated MP4s with a typing black terminal box), in the BrainByte by Hari house style (@brainbytebyhari) - warm off-white background, a big centered black headline with a grey second line, real website screenshots inside a browser window with a moving camera, a black terminal that types the install command, floating stat badges, an orbiting cover and a "Comment KEYWORD" final slide. Renders each slide to a 1080x1440 MP4 + PNG. Also writes the caption, the DM automation message, a Substack post and a Substack Note. Use whenever Hari asks for a carousel, a "plain carousel", a "motion carousel", an Instagram post with slides, a "list of tools/skills/repos/videos" post, or says "make it like my last carousel".
 ---
 
 # BrainByte carousel
+
+## Two styles: PLAIN or MOTION
+
+Hari says which one. If he does not, ask.
+
+- **"plain carousel"**: still PNGs, like the LEARN "Stop Paying For AI Courses" post. Each item slide: name + photo at the top, the black/grey course heading, one sub line, the website screenshot (captured from the item's URL) shown wide, the stat badge, the `BEST FOR` line, and `Comment "KEYWORD" to get it in your DM.` at the bottom. No terminal box. Render: `render.mjs <folder> plain` -> `export-plain/slide-XX.png` (takes seconds).
+- **"motion carousel"**: 8 s MP4 per slide: camera push-in on the screenshot, orange ring, count-up badge, the BLACK terminal box typing the install command (`cmd`), orbiting cover chips, swipe line. Render: `render.mjs <folder> motion` -> `export/slide-XX.mp4` + `.png`. Give every item a `cmd` (install command or repo URL) for the black box.
+
+Both styles use the same `content.js`, so one folder can produce both. In plain, the screenshot uses the first `cam` framing (the whole page); to frame it differently add `still: [scale, x, y]` to that item. Same units as a `cam` key: `[.65, 0, 0]` shows the whole 1440px page.
 
 Every carousel follows one fixed design. Do not invent a new look: change the **content**, keep the **design**.
 The design spec is in `references/design-system.md`. The copy rules (hooks, caption, DM, Substack) are in `references/copy-playbook.md`. Read both before writing slides.
@@ -28,9 +37,11 @@ Scripts are in `scripts/` (run `npm install` there once; needs Node 18+, Google 
    - an image the project ships (README image, product shot) → `shot` with `w` = the image's width
 4. **Capture media:** list pages in `shots.json`, then `node <skill>/scripts/capture.mjs <folder>`. Use `find` to get page coordinates for the camera zoom and for the orange `ring` highlight around the key number or command.
 5. **Check before rendering:** `node <skill>/scripts/render.mjs <folder> snap`, then LOOK at `snaps/sheet-*.png` and any mid-animation frames (for example `snap 2 0.6,2.2,3.6`). Fix clipped headlines, a camera showing empty space, badges covering key content, a badge number that does not match the screenshot, and chips overlapping. Repeat until clean.
-6. **Render:** `node <skill>/scripts/render.mjs <folder> video` (about 30 s per slide; run it in the background). Output: `export/slide-XX.mp4` and `.png`.
+6. **Render:**
+   - Motion: `node <skill>/scripts/render.mjs <folder> motion` (about 30 s per slide; run it in the background). Output: `export/slide-XX.mp4` and `.png`.
+   - Plain: `node <skill>/scripts/render.mjs <folder> plain`. Output: `export-plain/slide-XX.png`. LOOK at every PNG, since a still has no motion to hide a bad crop. For a plain snap check use `PLAIN=1 node render.mjs <folder> snap`.
 7. **Write the copy** from `references/copy-playbook.md`: Instagram caption, a short DM automation message (Hari prefers SHORT DMs: top 2 items + one link), the public comment replies, and on request the Substack post (`references/substack.md`) and a Note.
-8. **Tell Hari how to post:** select all MP4s together in one Post on the phone app (not Reel), in order, keep the 3:4 crop, add music in the app (the web can't add music).
+8. **Tell Hari how to post:** for plain, select all PNGs from `export-plain/` together in one Post, in order, keep the 3:4 crop. For motion, select all MP4s together in one Post on the phone app (not Reel), in order, keep the 3:4 crop, add music in the app (the web can't add music).
 
 ## Hard rules
 

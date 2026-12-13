@@ -26,7 +26,8 @@ node scripts/new.mjs ~/my-carousel                 # new folder from the templat
 # edit ~/my-carousel/content.js and shots.json
 node scripts/capture.mjs ~/my-carousel             # screenshots, icons, avatars
 node scripts/render.mjs ~/my-carousel snap         # quick check: snaps/sheet-*.png
-node scripts/render.mjs ~/my-carousel video        # export/slide-XX.mp4 + .png
+node scripts/render.mjs ~/my-carousel motion       # motion carousel: export/slide-XX.mp4 + .png
+node scripts/render.mjs ~/my-carousel plain        # plain carousel: export-plain/slide-XX.png (no motion, keyword on every slide)
 ```
 
 Open `~/my-carousel/index.html?s=3` in a browser to watch slide 4 live.
