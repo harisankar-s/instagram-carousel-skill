@@ -7,6 +7,18 @@ A Claude Code skill that makes Instagram carousels with **your** name, photo and
 | **Plain** | Still PNGs. Each slide: your name and photo, a big black + grey heading, a real screenshot of the website, a stat badge, and `Comment "KEYWORD" to get it in your DM.` at the bottom. |
 | **Motion** | 8-second MP4s. The camera moves over the screenshot, the badge counts up, a black terminal box types the install command, and the cover chips orbit. |
 
+### Plain carousel
+
+![Plain carousel example: cover, two course slides with a Comment LEARN line, and the final slide](docs/plain-example.png)
+
+### Motion carousel
+
+![Motion carousel example: cover, and skill slides with the black terminal box](docs/motion-example.png)
+
+<img src="docs/motion-demo.gif" width="300" alt="One motion slide playing: the headline rises, the camera moves over the screenshot, the badge counts up and the terminal types the install command">
+
+*"Your Name" and the grey avatar are placeholders. After setup, your own name, handle and photo show there.*
+
 Every slide is **1080x1440** (Instagram 3:4), ready to post as one carousel. The skill also writes the caption, a short DM automation message, and (if you ask) a Substack post and Note.
 
 Made by [@brainbytebyhari](https://www.instagram.com/brainbytebyhari/).
@@ -112,5 +124,6 @@ Open `~/my-carousel/index.html?s=3` in a browser to watch slide 4 live (add `&pl
 | `references/` | design system, copy playbook, Substack steps |
 | `template/` | the carousel page (GSAP, config-driven) + placeholder avatar |
 | `scripts/` | setup, new, capture, render |
+| `docs/` | example images for this README |
 | `brand.example.json` | the brand fields; your real one lives in `my-brand/` (git-ignored) |
 | `examples/` | finished carousel configs |
