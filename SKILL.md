@@ -1,5 +1,5 @@
 ---
-name: brainbyte-carousel
+name: instagram-carousel-skill
 description: Make an Instagram carousel, PLAIN (a simple text post per slide as still PNGs: name + handle, "1/ Title (By):", one sentence, a website screenshot and a "Comment KEYWORD" line) or MOTION (animated MP4s with a typing black terminal box), in the BrainByte house style - the user's own name, photo and handle at the top, warm off-white background, a big centered black headline with a grey second line, real website screenshots inside a browser window with a moving camera, a black terminal that types the install command, floating stat badges, an orbiting cover and a "Comment KEYWORD" final slide. Exports every slide at Instagram's 4:5 post size (1080x1350): PNGs for plain, H.264 MP4 + PNG for motion. Also writes the caption, the DM automation message, a Substack post and a Substack Note. Use whenever the user asks for a carousel, a "plain carousel", a "motion carousel", an Instagram post with slides, a "list of tools/skills/repos/videos" post, or says "make it like my last carousel".
 ---
 

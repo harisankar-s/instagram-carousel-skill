@@ -1,4 +1,4 @@
-# brainbyte-carousel
+# instagram-carousel-skill
 
 A Claude Code skill that makes Instagram carousels with **your** name, photo and handle at the top. It has two styles:
 
@@ -28,11 +28,11 @@ Made by [@brainbytebyhari](https://www.instagram.com/brainbytebyhari/).
 Needs [Claude Code](https://claude.com/claude-code), Node 18+, Google Chrome and ffmpeg (`brew install ffmpeg` on Mac).
 
 ```bash
-git clone https://github.com/harisankar-s/brainbyte-carousel ~/.claude/skills/brainbyte-carousel
+git clone https://github.com/harisankar-s/instagram-carousel-skill ~/.claude/skills/instagram-carousel-skill
 ```
 
 ```bash
-cd ~/.claude/skills/brainbyte-carousel/scripts && npm install
+cd ~/.claude/skills/instagram-carousel-skill/scripts && npm install
 ```
 
 Set `CHROME=/path/to/chrome` if Chrome is not in the default place.
@@ -44,7 +44,7 @@ Open Claude Code in an empty folder and paste one of these.
 ### 1. Set up your brand (first time only)
 
 ```text
-Set up my brainbyte-carousel brand.
+Set up my Instagram carousel brand.
 Name: [Your Name]
 Instagram handle: [@yourhandle]
 Photo: [/full/path/to/your-photo.jpg]

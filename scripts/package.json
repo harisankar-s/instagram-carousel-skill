@@ -1,8 +1,8 @@
 {
-  "name": "brainbyte-carousel-scripts",
+  "name": "instagram-carousel-skill-scripts",
   "private": true,
   "type": "module",
-  "description": "Capture and render scripts for the brainbyte-carousel skill",
+  "description": "Capture and render scripts for the instagram-carousel-skill",
   "dependencies": {
     "puppeteer-core": "^23.11.1"
   }
